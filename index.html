@@ -440,28 +440,28 @@ void main(){
 "use strict";
 /* ---------- Programmes de départ (modifiables via app/programs dans la base) ---------- */
 const EX = {
-  tapis:{name:"Tapis",m:"Échauffement",img:"tapis",kind:"time",work:600,info:"5 km/h · pente 4 %",cue:"Marche rapide, pente à 4 %. On chauffe le moteur."},
-  tapisFin:{name:"Tapis · retour au calme",m:"Récupération",img:"tapis",kind:"time",work:600,info:"4 km/h · plat",cue:"On redescend tranquillement. Respire."},
-  dc:{name:"Développé couché haltères",m:"Pectoraux · Triceps",img:"dc",kind:"reps",sets:4,reps:12,kg:8,step:1,rest:90,cue:"Omoplates serrées, pieds au sol. Descends les haltères en deux secondes, pousse en soufflant."},
-  dcLeger:{name:"Développé couché haltères",m:"Pectoraux · Triceps",img:"dc",kind:"reps",sets:3,reps:10,kg:10,step:1,rest:90,cue:"Même mouvement que mardi, un peu plus lourd, 10 répétitions propres."},
-  rowing:{name:"Rowing un bras haltère",m:"Dos · Biceps",img:"rowing",kind:"reps",sets:3,reps:12,kg:8,step:1,rest:90,perSide:true,cue:"Genou et main sur le banc, dos plat. Tire le coude vers la hanche. Chaque bras."},
+  tapis:{name:"Tapis",m:"Échauffement",img:"tapis",kind:"time",work:600,info:"5 km/h · pente 4 %",cue:"Marche rapide, pente à 4 %. Le temps de monter en température."},
+  tapisFin:{name:"Tapis · retour au calme",m:"Récupération",img:"tapis",kind:"time",work:600,info:"4 km/h · plat",cue:"Retour au calme. Allure tranquille, respirez amplement."},
+  dc:{name:"Développé couché haltères",m:"Pectoraux · Triceps",img:"dc",kind:"reps",sets:4,reps:12,kg:8,step:1,rest:90,cue:"Omoplates serrées, pieds au sol. Descendez les haltères en deux secondes, poussez en soufflant."},
+  dcLeger:{name:"Développé couché haltères",m:"Pectoraux · Triceps",img:"dc",kind:"reps",sets:3,reps:10,kg:10,step:1,rest:90,cue:"Même mouvement que mardi, un peu plus lourd. Dix répétitions propres."},
+  rowing:{name:"Rowing un bras haltère",m:"Dos · Biceps",img:"rowing",kind:"reps",sets:3,reps:12,kg:8,step:1,rest:90,perSide:true,cue:"Genou et main sur le banc, dos plat. Tirez le coude vers la hanche. Chaque bras."},
   rowingLourd:{name:"Rowing un bras haltère",m:"Dos · Biceps",img:"rowing",kind:"reps",sets:3,reps:10,kg:10,step:1,rest:90,perSide:true,cue:"Plus lourd que mardi. Dos plat, coude vers la hanche. Chaque bras."},
-  visavis:{name:"Écarté poulie vis-à-vis",m:"Pectoraux",img:"visavis",kind:"reps",sets:3,reps:12,kg:5,step:2.5,rest:90,cue:"Bras légèrement fléchis, ramène les mains devant toi comme pour serrer un arbre. Retour contrôlé."},
-  tirage:{name:"Tirage vertical",m:"Dos · Biceps",img:"tirage",kind:"reps",sets:4,reps:12,kg:30,step:2.5,rest:60,cue:"Buste légèrement en arrière, tire la barre vers le haut de la poitrine, coudes vers le bas."},
-  dips:{name:"Dips chaise romaine",m:"Triceps · Pectoraux",img:"chaise",kind:"reps",bw:true,sets:3,reps:5,kg:0,step:1,rest:90,cue:"Avant-bras en appui, descends en contrôlant, remonte sans à-coup. Cinq propres."},
-  curlPoulie:{name:"Curl poulie basse barre",m:"Biceps",img:"curlpoulie",kind:"reps",sets:3,reps:10,kg:17.5,step:2.5,rest:90,cue:"Coudes collés au corps, monte la barre sans balancer le buste."},
-  laterales:{name:"Élévations latérales machine",m:"Épaules",img:"laterales",kind:"reps",sets:3,reps:12,kg:7.5,step:2.5,rest:90,cue:"Monte les coudes jusqu'à hauteur d'épaules, pas plus haut. Redescends lentement."},
-  crunch:{name:"Crunch au sol",m:"Abdos",img:"crunch",kind:"reps",bw:true,sets:4,reps:20,kg:0,step:1,rest:60,cue:"Bas du dos plaqué au sol, souffle en montant."},
-  etirements:{name:"Étirements",m:"Récupération",img:"etirements",kind:"time",work:600,info:"Pecs · épaules · dos",cue:"Pectoraux, épaules, dos. Trente secondes par position, respire profondément."},
-  vt:{name:"Vertical Traction",m:"Dos · Biceps",img:"vt",kind:"reps",sets:4,reps:10,kg:25,step:2.5,rest:90,cue:"Poitrine sortie, tire les poignées vers les épaules en serrant les omoplates."},
-  negative:{name:"Traction négative",m:"Dos · Biceps",img:"barre",kind:"reps",bw:true,tempo:5,sets:3,reps:3,kg:0,step:1,rest:90,cue:"Monte en haut de la barre avec un saut, puis descends le plus lentement possible. Je compte avec toi."},
-  suspension:{name:"Suspension à la barre",m:"Dos · Avant-bras · Épaules",img:"barre",kind:"time",work:20,sets:3,rest:60,info:"Bras tendus, épaules basses",cue:"Accroche-toi à la barre, bras tendus, et tire les épaules vers le bas. Tiens vingt secondes, respire."},
-  pecdeck:{name:"Pec deck",m:"Pectoraux",img:"pecdeck",kind:"reps",sets:3,reps:12,kg:25,step:2.5,rest:75,guess:true,cue:"Dos collé au dossier, coudes à hauteur d'épaules. Ramène les bras devant toi, serre la poitrine une seconde, puis ouvre lentement."},
-  dipsChaise:{name:"Dips chaise romaine",m:"Triceps · Pectoraux",img:"chaise",kind:"reps",bw:true,sets:3,reps:5,kg:0,step:1,rest:75,cue:"Avant-bras en appui, descends en contrôlant, remonte sans à-coup. Cinq propres."},
-  facepull:{name:"Face pull à la corde",m:"Arrière d'épaules",img:"facepull",kind:"reps",sets:3,reps:15,kg:10,step:2.5,rest:60,guess:true,cue:"Tire la corde vers ton front, coudes hauts, écarte les mains en fin de mouvement."},
-  marteau:{name:"Curl marteau haltères",m:"Biceps · Avant-bras",img:"marteau",kind:"reps",sets:3,reps:10,kg:8,step:1,rest:60,guess:true,cue:"Pouces vers le haut, coudes fixes. Monte, serre, redescends lentement."},
-  triceps:{name:"Extension triceps poulie haute",m:"Triceps",img:"triceps",kind:"reps",sets:3,reps:12,kg:15,step:2.5,rest:60,guess:true,cue:"Coudes collés au corps, pousse la barre jusqu'en bas, bras tendus."},
-  pompes:{name:"Pompes",m:"Pectoraux · Triceps",img:"pompes",kind:"reps",bw:true,max:true,sets:3,reps:5,kg:0,step:1,rest:60,cue:"Corps gainé de la tête aux talons. Descends la poitrine près du sol. Le maximum, proprement."}
+  visavis:{name:"Écarté poulie vis-à-vis",m:"Pectoraux",img:"visavis",kind:"reps",sets:3,reps:12,kg:5,step:2.5,rest:90,cue:"Bras légèrement fléchis. Ramenez les mains devant vous, comme pour serrer un arbre. Retour contrôlé."},
+  tirage:{name:"Tirage vertical",m:"Dos · Biceps",img:"tirage",kind:"reps",sets:4,reps:12,kg:30,step:2.5,rest:60,cue:"Buste légèrement en arrière. Tirez la barre vers le haut de la poitrine, coudes vers le bas."},
+  dips:{name:"Dips chaise romaine",m:"Triceps · Pectoraux",img:"chaise",kind:"reps",bw:true,sets:3,reps:5,kg:0,step:1,rest:90,cue:"Avant-bras en appui. Descendez en contrôlant, remontez sans à-coup. Cinq répétitions propres."},
+  curlPoulie:{name:"Curl poulie basse barre",m:"Biceps",img:"curlpoulie",kind:"reps",sets:3,reps:10,kg:17.5,step:2.5,rest:90,cue:"Coudes collés au corps. Montez la barre sans balancer le buste."},
+  laterales:{name:"Élévations latérales machine",m:"Épaules",img:"laterales",kind:"reps",sets:3,reps:12,kg:7.5,step:2.5,rest:90,cue:"Montez les coudes à hauteur d'épaules, pas plus haut. Redescendez lentement."},
+  crunch:{name:"Crunch au sol",m:"Abdos",img:"crunch",kind:"reps",bw:true,sets:4,reps:20,kg:0,step:1,rest:60,cue:"Bas du dos plaqué au sol. Soufflez en montant."},
+  etirements:{name:"Étirements",m:"Récupération",img:"etirements",kind:"time",work:600,info:"Pecs · épaules · dos",cue:"Pectoraux, épaules, dos. Trente secondes par position, respiration profonde."},
+  vt:{name:"Vertical Traction",m:"Dos · Biceps",img:"vt",kind:"reps",sets:4,reps:10,kg:25,step:2.5,rest:90,cue:"Poitrine sortie. Tirez les poignées vers les épaules en serrant les omoplates."},
+  negative:{name:"Traction négative",m:"Dos · Biceps",img:"barre",kind:"reps",bw:true,tempo:5,sets:3,reps:3,kg:0,step:1,rest:90,cue:"Montez en haut de la barre d'un saut, puis descendez le plus lentement possible. Je compte avec vous."},
+  suspension:{name:"Suspension à la barre",m:"Dos · Avant-bras · Épaules",img:"barre",kind:"time",work:20,sets:3,rest:60,info:"Bras tendus, épaules basses",cue:"Accrochez-vous à la barre, bras tendus, épaules basses. Vingt secondes, en respirant."},
+  pecdeck:{name:"Pec deck",m:"Pectoraux",img:"pecdeck",kind:"reps",sets:3,reps:12,kg:25,step:2.5,rest:75,guess:true,cue:"Dos collé au dossier, coudes à hauteur d'épaules. Ramenez les bras devant vous, serrez une seconde, puis ouvrez lentement."},
+  dipsChaise:{name:"Dips chaise romaine",m:"Triceps · Pectoraux",img:"chaise",kind:"reps",bw:true,sets:3,reps:5,kg:0,step:1,rest:75,cue:"Avant-bras en appui. Descendez en contrôlant, remontez sans à-coup. Cinq répétitions propres."},
+  facepull:{name:"Face pull à la corde",m:"Arrière d'épaules",img:"facepull",kind:"reps",sets:3,reps:15,kg:10,step:2.5,rest:60,guess:true,cue:"Tirez la corde vers le front, coudes hauts. Écartez les mains en fin de mouvement."},
+  marteau:{name:"Curl marteau haltères",m:"Biceps · Avant-bras",img:"marteau",kind:"reps",sets:3,reps:10,kg:8,step:1,rest:60,guess:true,cue:"Pouces vers le haut, coudes fixes. Montez, serrez, redescendez lentement."},
+  triceps:{name:"Extension triceps poulie haute",m:"Triceps",img:"triceps",kind:"reps",sets:3,reps:12,kg:15,step:2.5,rest:60,guess:true,cue:"Coudes collés au corps. Poussez la barre jusqu'en bas, bras tendus."},
+  pompes:{name:"Pompes",m:"Pectoraux · Triceps",img:"pompes",kind:"reps",bw:true,max:true,sets:3,reps:5,kg:0,step:1,rest:60,cue:"Corps gainé de la tête aux talons. Poitrine près du sol. Le maximum, proprement."}
 };
 const DEFAULT_PROGRAMS = [
   // Ordre alterné : un muscle différent à chaque exercice pour laisser récupérer le précédent
@@ -481,7 +481,7 @@ const DAYNAMES=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi
 const MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
 
 /* ---------- État ---------- */
-const DEF_PROFILE={name:"",pushups:0,pullups:0,voice:true,protTarget:150,waterTarget:10,weightMin:85,weightMax:87,deadline:"juin 2027"};
+const DEF_PROFILE={name:"",pushups:0,pullups:0,voice:true,title:"sir",voicePitch:0.93,protTarget:150,waterTarget:10,weightMin:85,weightMax:87,deadline:"juin 2027"};
 let PROFILE=Object.assign({},DEF_PROFILE);
 let PROGRAMS=DEFAULT_PROGRAMS;
 let LAST={};          // exId -> {date, sets:[{reps,kg}]}
@@ -541,7 +541,9 @@ let actx=null;
 function unlock(){try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)()}if(actx.state==="suspended")actx.resume()}catch(e){}}
 function beep(f,d){try{if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f||880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime;g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.15));o.start(t);o.stop(t+(d||.15))}catch(e){}}
 let frVoice=null,frVoices=[];
-function voiceScore(x){let s=0;if(/fr[-_]FR/i.test(x.lang))s+=20;else if(/^fr/i.test(x.lang))s+=10;if(/premium/i.test(x.name))s+=40;if(/enhanced|amélior|ameliore|neural|natural/i.test(x.name))s+=30;if(/Thomas|Audrey|Aurélie|Aurelie|Amélie|Amelie|Marie|Paul|Henri/i.test(x.name))s+=8;if(/Google/i.test(x.name))s+=6;if(/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Jacques/i.test(x.name))s-=25;return s}
+function voiceInfo(x){const id=(x.name||"")+" "+(x.voiceURI||"");return {hq:/premium/i.test(id)?2:(/enhanced|amélior|ameliore|neural|natural/i.test(id)?1:0),male:/Thomas|Daniel|Nicolas|Paul|Henri|Guillaume/i.test(x.name||"")}}
+// On vise une voix d'homme posée, dans la meilleure qualité installée sur l'iPhone
+function voiceScore(x){const i=voiceInfo(x);let s=0;if(/fr[-_]FR/i.test(x.lang))s+=20;else if(/^fr/i.test(x.lang))s+=10;s+=i.hq*30;if(i.male)s+=35;if(/Thomas|Audrey|Aurélie|Aurelie|Amélie|Amelie|Marie/i.test(x.name))s+=8;if(/Google/i.test(x.name))s+=6;if(/Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Jacques/i.test(x.name))s-=40;if(/compact/i.test(x.voiceURI||""))s-=5;return s}
 function pickVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang));frVoices=v.sort((a,b)=>voiceScore(b)-voiceScore(a));frVoice=(PROFILE.voiceName&&v.find(x=>x.name===PROFILE.voiceName))||v[0]||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(route()==="progres"&&!RUN)render()}}catch(e){}
 // Réécrit le texte pour une voix française : mots anglais, unités et symboles
@@ -550,19 +552,40 @@ const SPEAK_FIX=[
   [/\bdips\b/gi,"dipse"],[/\bsets?\b/gi,"sète"],[/\bsuper-série\b/gi,"super série"],[/\btempo\b/gi,"tèmpo"],
   [/\bVertical Traction\b/g,"vertical traction"],[/\bfull body\b/gi,"foule bodi"],[/\bskyr\b/gi,"skir"],[/\bpoke bowl\b/gi,"pokébôle"],
   [/(\d+(?:[.,]\d+)?)\s?kg\b/gi,"$1 kilos"],[/\bkg\b/gi,"kilos"],[/km\/h/gi,"kilomètres heure"],[/(\d)\s?%/g,"$1 pour cent"],
-  [/(\d+)\s?×\s?(\d+)/g,"$1 fois $2"],[/×/g," fois "],[/(\d+)\s?h\s?(\d+)/g,"$1 heure $2"],[/(\d+)\s?min\b/g,"$1 minutes"],
-  [/(\d+)\s?s\b/g,"$1 secondes"],[/\bØ(\d)/g,"grade $1"],[/\bPDC\b/g,"poids du corps"],[/·/g,","],[/\s*\/\s*/g," sur "],
+  [/(\d+)\s?×\s?(\d+)/g,"$1 fois $2"],[/×/g," fois "],[/(\d+)\s?h\s?(\d+)/g,"$1 heure $2"],[/(\d+)\s?min(?![\wÀ-ÿ])/g,"$1 minutes"],
+  [/(\d+)\s?s(?![\wÀ-ÿ])/g,"$1 secondes"],[/\bØ(\d)/g,"grade $1"],[/\bPDC\b/g,"poids du corps"],[/\s*·\s*/g,", "],[/\s*\/\s*/g," sur "],
   [/(\d+),5 kilos/g,"$1 kilos et demi"],[/(\d+),(\d)/g,"$1 virgule $2"]
 ];
 function speakable(t){let s=String(t);SPEAK_FIX.forEach(([a,b])=>{s=s.replace(a,b)});return s.replace(/\s{2,}/g," ").trim()}
-let speaking=false;
-function say(t,keep){if(!PROFILE.voice)return;try{if(!frVoice)pickVoice();const u=new SpeechSynthesisUtterance(speakable(t));u.lang=frVoice?frVoice.lang:"fr-FR";if(frVoice)u.voice=frVoice;u.rate=PROFILE.voiceRate||0.95;u.pitch=1;u.onstart=()=>{speaking=true;document.body.classList.add("talking");pauseEars()};u.onend=u.onerror=()=>{speaking=false;document.body.classList.remove("talking");setTimeout(spawnEar,350)};if(!keep)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* Atlas parle comme un majordome IA : posé, courtois, précis. Il vouvoie, et ses phrases varient pour ne pas sonner mécanique. */
+function sir(){return PROFILE.title==="none"?"":(PROFILE.title==="name"?(PROFILE.name||""):"Monsieur")}
+function sC(){const t=sir();return t?", "+t:""}
+const lastPick={};
+function pick(k,a){let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===lastPick[k])i=(i+1)%a.length;lastPick[k]=i;return a[i]}
+function ack(){return pick("ack",["Série enregistrée.","C'est noté"+sC()+".","Très bien.","Bien"+sC()+".","Parfait."])}
+function durSpoken(min){const h=Math.floor(min/60),m=min%60;return h?(h+" heure"+(h>1?"s":"")+(m?" "+m:"")):(Math.max(1,m)+" minute"+(m>1?"s":""))}
+let speaking=false,sayTok=0,sayRefs=[],keepNext=false;
+function say(t,keep){
+  if(!PROFILE.voice)return;
+  try{
+    if(!frVoice)pickVoice();
+    const txt=speakable(t);if(!txt)return;
+    const k=keep||keepNext;keepNext=false;
+    if(!k)speechSynthesis.cancel();
+    const tok=++sayTok,u=new SpeechSynthesisUtterance(txt);
+    u.lang=frVoice?frVoice.lang:"fr-FR";if(frVoice)u.voice=frVoice;u.rate=PROFILE.voiceRate||0.95;u.pitch=PROFILE.voicePitch||0.93;
+    u.onstart=()=>{speaking=true;document.body.classList.add("talking");pauseEars()};
+    u.onend=u.onerror=()=>{if(tok!==sayTok)return;speaking=false;document.body.classList.remove("talking");setTimeout(spawnEar,350)};
+    sayRefs=k?sayRefs.concat(u).slice(-4):[u];
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
 
 /* ---------- Mains libres : ATLAS écoute toute la séance ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let listening=false,rec=null,lastHeard="";
-function startEars(){if(!SR){toast("La commande vocale n'est pas disponible sur ce navigateur.");return}unlock();listening=true;lsSet("ares-ears",true);spawnEar();if(RUN)renderRun();else render();say("Mode mains libres activé. Dis Atlas, puis ta commande.")}
-function stopEars(silent){listening=false;lsSet("ares-ears",false);pauseEars();if(RUN)renderRun();else render();if(!silent)say("Mode mains libres coupé.")}
+function startEars(){if(!SR){toast("La commande vocale n'est pas disponible sur ce navigateur.");return}unlock();listening=true;lsSet("ares-ears",true);spawnEar();if(RUN)renderRun();else render();say(pick("eo",["Mains libres activées. Je vous écoute"+sC()+".","Je vous écoute"+sC()+". Dites Atlas, puis votre demande."]))}
+function stopEars(silent){listening=false;lsSet("ares-ears",false);pauseEars();if(RUN)renderRun();else render();if(!silent)say("Mains libres désactivées.")}
 function pauseEars(){try{if(rec){rec.onend=null;rec.abort()}}catch(e){}rec=null}
 function spawnEar(){
   if(!listening||speaking||rec||!SR)return;
@@ -611,22 +634,22 @@ function hear(raw){
   }
   if(/(exercice|activite|machine|seance|atelier) (suivant|suivante|d'apres)|prochaine? (exercice|activite|machine)|change (d'|de |l')?(exercice|activite|machine)|on change|passe a la suite|^suivant$|^next$/.test(c)){if(RUN){advance();return}}
   if(/(exercice|activite|machine) (precedent|precedente|d'avant)|reviens/.test(c)){if(RUN&&RUN.i>0){jump(RUN.i-1);return}}
-  if(/(termine|fin) (la |de )?seance|on arrete la seance/.test(c)){if(RUN){say("Séance terminée. J'enregistre.");finish()}return}
+  if(/(termine|fin) (la |de )?seance|on arrete la seance/.test(c)){if(RUN){say("Bien"+sC()+". Je clôture la séance.");finish()}return}
   if(/(demarre|lance|commence|go)( la)? seance/.test(c)&&!RUN){const p=todayProgram()||PROGRAMS[0];startRun(p.id);return}
-  if(!RUN){if(woke)say("Aucune séance en cours. Dis : Atlas, démarre la séance.");return}
+  if(!RUN){if(woke)say("Aucune séance en cours"+sC()+". Dites : Atlas, démarre la séance.");return}
   if(/(ajoute|rajoute|plus|encore) ?(15|quinze)/.test(c)){if(timing){RUN.endAt+=15000;RUN.total+=15;saveRun();updClock();say("Quinze secondes de plus.")}return}
   if(/(enleve|retire|moins) ?(15|quinze)/.test(c)){if(timing){RUN.endAt-=15000;saveRun();updClock();say("Quinze secondes de moins.")}return}
-  if(/(reprend|continue|relance|c'est reparti)/.test(c)){if(RUN.paused){RUN.endAt=Date.now()+RUN.rem*1000;RUN.paused=false;saveRun();renderRun();say("On reprend.")}return}
-  if(/(stop|pause|arrete|attends)/.test(c)){if(timing&&!RUN.paused){RUN.rem=Math.max(0,Math.ceil((RUN.endAt-Date.now())/1000));RUN.paused=true;saveRun();renderRun();say("Chrono en pause.")}else say("Rien à arrêter.");return}
+  if(/(reprend|continue|relance|c'est reparti)/.test(c)){if(RUN.paused){RUN.endAt=Date.now()+RUN.rem*1000;RUN.paused=false;saveRun();renderRun();say(pick("rs",["Nous reprenons.","Chrono relancé."]))}return}
+  if(/(stop|pause|arrete|attends)/.test(c)){if(timing&&!RUN.paused){RUN.rem=Math.max(0,Math.ceil((RUN.endAt-Date.now())/1000));RUN.paused=true;saveRun();renderRun();say(pick("pa",["Chrono suspendu.","En pause. J'attends votre signal."]))}else say("Aucun chrono en cours.");return}
   if(/(passe|saute|skip).*(repos)|fin du repos/.test(c)){if(RUN.phase==="rest"){RUN.endAt=Date.now()}return}
-  if(/repos/.test(c)){const e=curEx();if(!timing){startTimer("rest",(e&&e.rest)||90);say("Repos lancé, "+restSpoken((e&&e.rest)||90)+".")}return}
+  if(/repos/.test(c)){const e=curEx();if(!timing){startTimer("rest",(e&&e.rest)||90);say("Récupération lancée. "+restSpoken((e&&e.rest)||90)+".")}return}
   if(/(compte|descente|tempo)/.test(c)){const p=curPtr(curEx());if(p&&p.ex.tempo&&!timing)startTempo();return}
   if(/(suivant|exercice d'apres|next|change)/.test(c)){advance();return}
   if(/(valid|c'est fait|serie (faite|finie|terminee)|fini|termine)/.test(c)){if(RUN.phase==="ready")validate();else if(RUN.phase==="next")advance();return}
-  if(/(demarre|lance|commence|go|top)/.test(c)){const e=curEx();if(e&&e.kind==="time"&&RUN.phase==="ready")startWork();else say("Vas-y, je compte tes séries.");return}
+  if(/(demarre|lance|commence|go|top)/.test(c)){const e=curEx();if(e&&e.kind==="time"&&RUN.phase==="ready")startWork();else say(pick("ct",["Allez-y"+sC()+". Je compte vos séries.","Quand vous voulez. Je tiens le compte."]));return}
   if(/(combien|temps|reste)/.test(c)){if(timing)say("Il reste "+restSpoken(RUN.rem)+".");else{const p=curPtr(curEx());say("Série "+(p.set+1)+". "+itemName(curEx())+".")}return}
   if(/(quoi|explique|comment)/.test(c)){const e=curEx();say(e.superset?e.items.map(x=>x.cue).join(" "):e.cue);return}
-  if(woke)say("Pas compris. Dis par exemple : Atlas, série suivante.");
+  if(woke)say(pick("wh",["Je n'ai pas saisi"+sC()+". Dites par exemple : Atlas, série suivante.","Pardon, je n'ai pas compris. Essayez : Atlas, série suivante."]));
 }
 let wake=null;
 async function keepAwake(){try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request("screen");wake.addEventListener("release",()=>{wake=null})}}catch(e){}}
@@ -642,18 +665,18 @@ function atlasBox(html,extra,cls,style){return `<div class="ares${cls?" "+cls:""
 function itemDetail(e){if(e.superset)return e.rounds+" tours";if(e.kind==="time")return (e.sets||1)>1?e.sets+"×"+e.work+" s":Math.round(e.work/60)+" min";const l=LAST[e.id];const kg=l&&l.sets&&l.sets.length?l.sets[l.sets.length-1].kg:e.kg;return e.sets+"×"+(e.max?"max":e.reps)+(e.bw?"":" · "+fmtKg(kg)+" kg")}
 function itemName(e){return e.superset?"Super-série "+e.items.map(x=>x.name.split(" ")[0].toLowerCase()).join(" + "):e.name}
 function progList(p,open){const items=progItems(p);return `<details class="list"${open?" open":""}><summary><span>Le programme · ${items.length} exercices</span>${CHEV}</summary>${items.map((e,i)=>`<div class="li"><span class="n">${pad(i+1)}</span><span class="t">${esc(itemName(e))}</span><span class="d">${esc(itemDetail(e))}</span></div>`).join("")}</details>`}
-function greet(){const h=new Date().getHours();return (h<12?"Bonjour":h<18?"Salut":"Bonsoir")+(PROFILE.name?" "+PROFILE.name:"")}
-function briefing(p){const items=progItems(p);const first=items.find(e=>e.kind!=="time")||items[0];let s=`${greet()}. Programme ${p.num} ce soir : ${p.name.toLowerCase()}. ${items.length} exercices, environ ${fmtDur(estMin(p))}. On attaque par ${first?first.name.toLowerCase():"l'échauffement"}.`;const sg=items.map(e=>e.superset?null:suggestion(e)).find(Boolean);if(sg){const e=items.find(x=>!x.superset&&suggestion(x));s+=` Dernière fois au ${e.name.toLowerCase()} : ${sg.sets} × ${sg.reps} à ${fmtKg(sg.from)} kg. Tu peux tenter ${fmtKg(sg.to)} kg.`}return s}
+function greet(){const h=new Date().getHours(),t=sir();return (h>=18||h<5?"Bonsoir":"Bonjour")+(t?" "+t:"")}
+function briefing(p){const items=progItems(p);const first=items.find(e=>e.kind!=="time")||items[0];let s=`${greet()}. Programme ${p.num} ce soir : ${p.name.toLowerCase()}. ${items.length} exercices, environ ${fmtDur(estMin(p))}. Nous commençons par ${first?first.name.toLowerCase():"l'échauffement"}.`;const sg=items.map(e=>e.superset?null:suggestion(e)).find(Boolean);if(sg){const e=items.find(x=>!x.superset&&suggestion(x));s+=` Dernière fois au ${e.name.toLowerCase()} : ${sg.sets} × ${sg.reps} à ${fmtKg(sg.from)} kg. Vous pouvez tenter ${fmtKg(sg.to)} kg.`}return s}
 function head(eyebrow,title,right){return `<div class="between hd"><div><div class="eyebrow">${eyebrow}</div><h1 class="title">${title}</h1></div>${right||""}</div>`}
 function dateLine(){const n=new Date();return DAYNAMES[n.getDay()]+" "+n.getDate()+" "+MONTHS[n.getMonth()]}
 
 function viewToday(){
   const p=todayProgram(),t=today(),g=GRADES[gradeIdx()];
   let msg,cta="";
-  if(RUN){msg=`Séance en cours : programme ${progById(RUN.pid)?progById(RUN.pid).num:""}. On reprend où tu t'es arrêté.`;cta=`<button class="btn" data-act="resume">${PLAY}Reprendre la séance</button>`}
-  else if(SUMMARY&&SUMMARY.date===dkey()){msg=`Mission accomplie ce soir. ${SUMMARY.count} séries en ${fmtDur(Math.round(SUMMARY.dur/60))}. Pense à ta collation : ${Math.max(0,PROFILE.protTarget-(t.prot||0))} g de protéines à aller chercher.`}
+  if(RUN){msg=`Séance en cours : programme ${progById(RUN.pid)?progById(RUN.pid).num:""}. Nous reprenons où vous vous êtes arrêté.`;cta=`<button class="btn" data-act="resume">${PLAY}Reprendre la séance</button>`}
+  else if(SUMMARY&&SUMMARY.date===dkey()){msg=`Mission accomplie ce soir. ${SUMMARY.count} séries en ${fmtDur(Math.round(SUMMARY.dur/60))}. Pensez à votre collation : il reste ${Math.max(0,PROFILE.protTarget-(t.prot||0))} g de protéines à aller chercher.`}
   else if(p){msg=briefing(p);cta=`<button class="btn" data-act="start" data-pid="${p.id}">${PLAY}Démarrer le programme ${p.num}</button>`}
-  else{const n=nextProgram();msg=`${greet()}. Repos aujourd'hui, les muscles se construisent maintenant.`+(n?` Prochaine séance ${n.inDays===1?"demain":DAYNAMES[n.day]} : programme ${n.p.num}.`:"")+` Objectif du jour : ${PROFILE.protTarget} g de protéines.`}
+  else{const n=nextProgram();msg=`${greet()}. Repos aujourd'hui : c'est maintenant que le muscle se construit.`+(n?` Prochaine séance ${n.inDays===1?"demain":DAYNAMES[n.day]} : programme ${n.p.num}.`:"")+` Objectif du jour : ${PROFILE.protTarget} g de protéines.`}
   return `<div class="stack">
   ${head(dateLine(),"Aujourd'hui",`<a href="#progres" class="coin" aria-label="Grade ${g.name}">${g.n}</a>`)}
   ${CORE}
@@ -699,18 +722,21 @@ function viewProgres(){
   <div class="between"><span>Voix d'Atlas</span><button class="switch" role="switch" aria-checked="${PROFILE.voice?"true":"false"}" data-act="voice" aria-label="Voix d'Atlas"></button></div>
   ${frVoices.length?`<div class="between"><label for="voiceSel">Voix</label><select id="voiceSel" data-field="voiceName" style="font-size:15px;max-width:190px">${frVoices.map(v=>`<option value="${esc(v.name)}"${frVoice&&frVoice.name===v.name?" selected":""}>${esc(v.name)}</option>`).join("")}</select></div>`:""}
   <div class="between"><span>Débit de la voix</span><div class="seg" style="width:200px">${[[0.85,"Lent"],[0.95,"Normal"],[1.05,"Rapide"]].map(r=>`<button data-act="rate" data-v="${r[0]}" aria-pressed="${(PROFILE.voiceRate||0.95)===r[0]?"true":"false"}">${r[1]}</button>`).join("")}</div></div>
+  <div class="between"><span>Timbre</span><div class="seg" style="width:200px">${[[0.85,"Grave"],[0.93,"Posé"],[1,"Neutre"]].map(r=>`<button data-act="pitch" data-v="${r[0]}" aria-pressed="${(PROFILE.voicePitch||0.93)===r[0]?"true":"false"}">${r[1]}</button>`).join("")}</div></div>
+  <div class="between"><span>Atlas m'appelle</span><div class="seg" style="width:200px">${[["sir","Monsieur"],["name","Prénom"],["none","Rien"]].map(r=>`<button data-act="title" data-v="${r[0]}" aria-pressed="${(PROFILE.title||"sir")===r[0]?"true":"false"}">${r[1]}</button>`).join("")}</div></div>
+  ${frVoice&&!voiceInfo(frVoice).hq?`<p class="small" style="margin:0;line-height:1.45;color:var(--warn)">Voix actuelle en qualité de base : c'est elle qui sonne « robot ». Sur l'iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Français → Thomas, puis télécharge la version « Améliorée ». Reviens ensuite ici et choisis-la dans « Voix ».</p>`:""}
   <button class="btn ghost small" data-act="testvoice">Tester la voix</button>
   <div class="between"><label for="nameIn">Prénom</label><input id="nameIn" data-field="name" type="text" value="${esc(PROFILE.name)}" ${field}></div>
   <div class="between"><label for="protIn">Objectif protéines (g)</label><input id="protIn" data-field="protTarget" type="number" inputmode="numeric" value="${PROFILE.protTarget}"></div>
   <p class="small muted" style="margin:0">${db?"Tes données sont enregistrées dans ton espace Claude.":"Données gardées sur ce téléphone. Fais une sauvegarde de temps en temps."}</p>
   ${db?"":`<div class="row"><button class="btn ghost small" data-act="backup">Sauvegarder</button><label class="btn ghost small" for="restoreIn" style="cursor:pointer">Restaurer</label><input id="restoreIn" type="file" accept="application/json,.json" hidden></div>`}</div>
   <div class="card stack"><span class="lbl">Commandes vocales</span><p class="small muted" style="margin:0;line-height:1.5">Active « Mains libres » en début de séance. Dis « Atlas » puis : série suivante · exercice suivant · exercice précédent · repos · stop · reprends · ajoute 15 secondes · enlève 15 secondes · passe le repos · démarre · compte ma descente · combien de temps · explique · termine la séance. Les commandes courtes marchent aussi sans « Atlas ».</p></div>
-  <p class="small muted" style="margin:0;text-align:center;letter-spacing:2px">ATLAS · V9</p>
+  <p class="small muted" style="margin:0;text-align:center;letter-spacing:2px">ATLAS · V10</p>
   </div>`;
 }
 function viewNutrition(){
   const t=today(),pt=PROFILE.protTarget,miss=Math.max(0,pt-(t.prot||0)),late=new Date().getHours()>=20;
-  const advice=miss<=0?"Objectif protéines atteint. Propre.":(late?`Il te manque ${miss} g. Après la séance, léger : skyr ou fromage blanc, et un peu de jambon ou 2 œufs.`:`Il te manque ${miss} g aujourd'hui. Le midi, vise une vraie source de protéines : poulet, thon, œufs.`);
+  const advice=miss<=0?"Objectif protéines atteint. Impeccable.":(late?`Il vous manque ${miss} g. Après la séance, léger : skyr ou fromage blanc, et un peu de jambon ou 2 œufs.`:`Il vous manque ${miss} g aujourd'hui. Le midi, visez une vraie source de protéines : poulet, thon, œufs.`);
   const foods=[["Skyr 150 g",15],["2 œufs",12],["Poulet 100 g",30],["Thon boîte",25],["Fromage blanc 200 g",16],["Jambon 2 tr.",18]];
   return `<div class="stack">${head(dateLine(),"Nutrition")}
   <div class="card row" style="gap:16px"><div style="position:relative">${ring((t.prot||0)/pt,110,11)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><strong class="big" style="font-size:30px">${t.prot||0}</strong><span class="small muted">/ ${pt} g</span></div></div>
@@ -733,7 +759,7 @@ function startRun(pid){
   const vals={};progItems(p).forEach(e=>{if(e.superset)e.items.forEach(x=>{vals[x.id]=mkSets(x,e.rounds)});else vals[e.id]=mkSets(e,e.kind==="time"?(e.sets||1):e.sets)});
   RUN={pid,i:0,phase:"ready",endAt:0,total:0,rem:0,paused:false,startedAt:Date.now(),vals,tip:{}};
   saveRun();keepAwake();renderRun();
-  const e=runItems()[0];say(`Programme ${p.num}. ${p.name}. Premier exercice : ${itemName(e)}. ${e.cue||""}`);
+  const e=runItems()[0];say(`${greet()}. Programme ${p.num}, ${p.name.toLowerCase()}. ${pick("rdy",["Tout est prêt.","Tous les voyants sont au vert.","Je suis prêt quand vous l'êtes."])} Premier exercice : ${itemName(e)}. ${e.cue||""}`);
 }
 function saveRun(){lsSet("ares-run",RUN)}
 function ensureVals(){if(!RUN)return;if(!RUN.startedAt||RUN.startedAt<1e12||RUN.startedAt>Date.now())RUN.startedAt=Date.now();if(!RUN.vals)RUN.vals={};if(!RUN.tip)RUN.tip={};const items=runItems();if(RUN.i>=items.length)RUN.i=Math.max(0,items.length-1);items.forEach(e=>{if(e.superset)e.items.forEach(x=>{if(!RUN.vals[x.id]||RUN.vals[x.id].length!==e.rounds)RUN.vals[x.id]=mkSets(x,e.rounds)});else{const n=e.kind==="time"?(e.sets||1):e.sets;if(!RUN.vals[e.id]||RUN.vals[e.id].length!==n)RUN.vals[e.id]=mkSets(e,n)}})}
@@ -747,19 +773,19 @@ function startTimer(phase,secs){RUN.phase=phase;RUN.total=secs;RUN.rem=secs;RUN.
 function validate(){
   unlock();const e=curEx(),ptr=curPtr(e);if(!ptr||ptr.finished){advance();return}
   RUN.vals[ptr.ex.id][ptr.set].done=true;beep(990,.12);
-  if(ptr.ex.max&&RUN.vals[ptr.ex.id][ptr.set].reps>PROFILE.pushups){PROFILE.pushups=RUN.vals[ptr.ex.id][ptr.set].reps;saveProfile();toast("Nouveau record : "+PROFILE.pushups+" pompes !");say("Nouveau record. "+PROFILE.pushups+" pompes.")}
+  if(ptr.ex.max&&RUN.vals[ptr.ex.id][ptr.set].reps>PROFILE.pushups){PROFILE.pushups=RUN.vals[ptr.ex.id][ptr.set].reps;saveProfile();toast("Nouveau record : "+PROFILE.pushups+" pompes !");say("Nouveau record"+sC()+". "+PROFILE.pushups+" pompes. Je mets vos statistiques à jour.");keepNext=true}
   const n=curPtr(e);
   if(n.finished){saveRun();exerciseDone();return}
-  if(e.superset&&ptr.item<e.items.length-1){RUN.phase="ready";saveRun();renderRun();say(`Enchaîne : ${n.ex.name}.`);return}
+  if(e.superset&&ptr.item<e.items.length-1){RUN.phase="ready";saveRun();renderRun();say(pick("ch",[`Enchaînez : ${n.ex.name}.`,`Sans pause : ${n.ex.name}.`]));return}
   const rest=e.superset?e.rest:e.rest;
-  if(rest>0){startTimer("rest",rest);say(`Série validée. Repos, ${restSpoken(rest)}.`)}else{RUN.phase="ready";saveRun();renderRun()}
+  if(rest>0){startTimer("rest",rest);say(`${ack()} Récupération, ${restSpoken(rest)}.`)}else{RUN.phase="ready";saveRun();renderRun()}
 }
 function restSpoken(s){return s>=60?(Math.floor(s/60)+" minute"+(s>=120?"s":"")+(s%60?" "+(s%60):"")):(s+" secondes")}
-function exerciseDone(){const items=runItems();if(RUN.i>=items.length-1){finish();return}RUN.phase="next";saveRun();renderRun();const nx=items[RUN.i+1];say(`Exercice terminé. Suivant : ${itemName(nx)}.`)}
+function exerciseDone(){const items=runItems();if(RUN.i>=items.length-1){finish();return}RUN.phase="next";saveRun();renderRun();const nx=items[RUN.i+1];say(pick("ed",[`Exercice terminé${sC()}. Ensuite : ${itemName(nx)}.`,`C'est terminé pour cet exercice. Ensuite : ${itemName(nx)}.`]))}
 function advance(){const items=runItems();if(RUN.i>=items.length-1){finish();return}RUN.i++;RUN.phase="ready";saveRun();renderRun();const e=curEx();say(`${itemName(e)}. ${e.superset?e.items.map(x=>x.name).join(", puis ")+". "+e.rounds+" tours.":e.cue||""}`)}
 function jump(i){RUN.i=i;RUN.phase="ready";saveRun();closeSheet();renderRun();const e=curEx();say(itemName(e))}
-function startWork(){const e=curEx();unlock();startTimer("work",e.work);say(`C'est parti. ${e.work>=60?Math.round(e.work/60)+" minutes":e.work+" secondes"}. ${e.info||""}`)}
-function startTempo(){const ptr=curPtr(curEx());unlock();startTimer("tempo",ptr.ex.tempo||5);say("Descends.",false)}
+function startWork(){const e=curEx();unlock();startTimer("work",e.work);say(`Chrono lancé. ${e.work>=60?Math.round(e.work/60)+" minutes":e.work+" secondes"}. ${e.info||""}`)}
+function startTempo(){const ptr=curPtr(curEx());unlock();startTimer("tempo",ptr.ex.tempo||5);say("Descendez.",false)}
 function finish(){
   const p=runProg(),items=runItems(),out=[];let count=0;const date=dkey();
   items.forEach(e=>{(e.superset?e.items:[e]).forEach(x=>{const done=(RUN.vals[x.id]||[]).filter(s=>s.done).map(s=>({reps:s.reps,kg:s.kg}));if(done.length){out.push({id:x.id,name:x.name,sets:done});count+=done.length;if(x.kind==="reps")LAST[x.id]={date,sets:done}}})});
@@ -769,7 +795,7 @@ function finish(){
   try{wake&&wake.release()}catch(e){}
   document.getElementById("run").hidden=true;
   if(listening)stopEars(true);
-  say(`Mission accomplie. ${count} séries en ${Math.round(s.dur/60)} minutes. Beau travail${PROFILE.name?" "+PROFILE.name:""}.`);
+  say(count?`Mission accomplie${sC()}. ${count} série${count>1?"s":""} en ${durSpoken(Math.round(s.dur/60))}. ${pick("fin",["Excellent travail.","Du très beau travail.","Belle régularité."])} Tout est enregistré.`:`Séance interrompue${sC()}. Rien à enregistrer.`);
   location.hash="#today";render();if(count)showWin(count,s.dur);else toast("Séance terminée");
 }
 function quit(){if(listening)stopEars(true);RUN=null;lsSet("ares-run",null);document.getElementById("run").hidden=true;closeSheet();render()}
@@ -783,9 +809,9 @@ setInterval(()=>{
     if(RUN.phase==="tempo"&&rem>0)say(String(rem));
     if(RUN.phase==="work"&&rem===60&&RUN.total>120)say("Encore une minute.")}
   if(rem<=0){
-    if(RUN.phase==="rest"){beep(990,.3);RUN.phase="ready";saveRun();renderRun();const ptr=curPtr(curEx());say(`C'est reparti. ${curEx().superset?"Tour "+(ptr.set+1)+". "+ptr.ex.name:"Série "+(ptr.set+1)}.`)}
-    else if(RUN.phase==="work"){beep(990,.3);const e=curEx();const v=RUN.vals[e.id];const j=v.findIndex(x=>!x.done);if(j>=0)v[j].done=true;const left=v.some(x=>!x.done);saveRun();if(left&&e.rest){startTimer("rest",e.rest);say("Bien tenu. Repos, "+restSpoken(e.rest)+".")}else if(left){RUN.phase="ready";saveRun();renderRun()}else exerciseDone()}
-    else if(RUN.phase==="tempo"){beep(990,.2);RUN.phase="ready";saveRun();renderRun();say("Remonte, et recommence.")}
+    if(RUN.phase==="rest"){beep(990,.3);RUN.phase="ready";saveRun();renderRun();const ptr=curPtr(curEx());const ce=curEx(),nb=ptr.set+1,tot=ce.superset?ce.rounds:RUN.vals[ce.id].length;say(ce.superset?`${pick("go",["C'est à vous"+sC()+".","Récupération terminée."])} Tour ${nb}. ${ptr.ex.name}.`:(nb===tot&&tot>1?`Dernière série${sC()}. ${pick("ls",["Faites-la compter.","Restez propre jusqu'au bout."])}`:pick("go",[`C'est à vous${sC()}. Série ${nb}.`,`Récupération terminée. Série ${nb}.`,`Série ${nb}, quand vous voulez.`])))}
+    else if(RUN.phase==="work"){beep(990,.3);const e=curEx();const v=RUN.vals[e.id];const j=v.findIndex(x=>!x.done);if(j>=0)v[j].done=true;const left=v.some(x=>!x.done);saveRun();if(left&&e.rest){startTimer("rest",e.rest);say("Parfait. Récupération, "+restSpoken(e.rest)+".")}else if(left){RUN.phase="ready";saveRun();renderRun()}else exerciseDone()}
+    else if(RUN.phase==="tempo"){beep(990,.2);RUN.phase="ready";saveRun();renderRun();say("Remontez, puis recommencez.")}
   }
 },250);
 const FLUO="#C6FF3D";
@@ -835,7 +861,7 @@ function renderRun(){
   <div class="clock"><span class="p">${esc(phase)}</span><span class="c${timing?" t":""}" id="clk">${esc(clock)}</span></div>
   ${timing?`<div class="ctrl"><button data-act="add" data-d="-15">−15 s</button><button data-act="pause" aria-label="${RUN.paused?"Reprendre":"Pause"}">${RUN.paused?"▶":"❚❚"}</button><button data-act="add" data-d="15">+15 s</button></div>`:""}
   ${!timing&&x.tempo&&!ptr.finished&&RUN.phase!=="next"?`<div class="ctrl"><button data-act="tempo">Compter ma descente · ${x.tempo} s</button></div>`:""}
-  ${sg?atlasBox(`${sg.sets} × ${sg.reps} réussis la dernière fois à ${fmtKg(sg.from)} kg. On passe à ${fmtKg(sg.to)} kg ?`,`<button class="btn small" style="width:auto;padding:0 14px;align-self:center;flex-shrink:0" data-act="applytip">${fmtKg(sg.to)} kg</button>`):atlasBox(esc(e.superset?e.items.map(y=>y.name).join(" puis ")+", sans pause entre les deux. Repos "+e.rest+" s après chaque tour.":x.cue))}
+  ${sg?atlasBox(`${sg.sets} × ${sg.reps} réussis la dernière fois à ${fmtKg(sg.from)} kg. Je vous propose ${fmtKg(sg.to)} kg.`,`<button class="btn small" style="width:auto;padding:0 14px;align-self:center;flex-shrink:0" data-act="applytip">${fmtKg(sg.to)} kg</button>`):atlasBox(esc(e.superset?e.items.map(y=>y.name).join(" puis ")+", sans pause entre les deux. Repos "+e.rest+" s après chaque tour.":x.cue))}
   ${rows?`<div class="sets">${rows}</div>`:""}
   <div style="flex:1"></div>
   ${main}
@@ -875,18 +901,20 @@ document.addEventListener("click",ev=>{
     case "add":{const d=+el.dataset.d;if(RUN.paused){RUN.rem=Math.max(1,RUN.rem+d)}else{RUN.endAt+=d*1000}RUN.total=Math.max(RUN.total+(d>0?d:0),1);RUN.rem=RUN.paused?RUN.rem:Math.max(0,Math.ceil((RUN.endAt-Date.now())/1000));saveRun();updClock();break}
     case "pause":if(RUN.paused){RUN.endAt=Date.now()+RUN.rem*1000;RUN.paused=false}else{RUN.rem=Math.max(0,Math.ceil((RUN.endAt-Date.now())/1000));RUN.paused=true}saveRun();renderRun();break;
     case "adj":{const v=RUN.vals[el.dataset.id];const j=+el.dataset.j,f=el.dataset.f,d=+el.dataset.d;v[j][f]=Math.max(0,Math.round((v[j][f]+d)*10)/10);if(f==="kg")for(let k=j+1;k<v.length;k++){if(!v[k].done)v[k].kg=v[j].kg}saveRun();renderRun();break}
-    case "applytip":{const e=curEx(),sg=suggestion(e);if(sg){RUN.vals[e.id].forEach(s=>{if(!s.done)s.kg=sg.to})}RUN.tip[e.id]=1;saveRun();renderRun();say(`Va pour ${fmtKg(sg?sg.to:0)} kilos.`);break}
+    case "applytip":{const e=curEx(),sg=suggestion(e);if(sg){RUN.vals[e.id].forEach(s=>{if(!s.done)s.kg=sg.to})}RUN.tip[e.id]=1;saveRun();renderRun();say(`Entendu${sC()}. ${fmtKg(sg?sg.to:0)} kilos.`);break}
     case "winclose":closeWin();break;
     case "list":openList();break;
-    case "rate":PROFILE.voiceRate=+el.dataset.v;saveProfile();render();say("Voilà mon débit.");break;
-    case "testvoice":unlock();say("Développé couché haltères, 4 × 12 à 8 kg. Ensuite face pull et curl à la poulie. Repos, 1 minute 30.");break;
+    case "pitch":PROFILE.voicePitch=+el.dataset.v;saveProfile();render();say("Voici mon timbre.");break;
+    case "title":PROFILE.title=el.dataset.v;saveProfile();render();say(greet()+". Atlas, à votre service.");break;
+    case "rate":PROFILE.voiceRate=+el.dataset.v;saveProfile();render();say("Voici mon débit.");break;
+    case "testvoice":unlock();say(greet()+". Atlas, à votre service. Prochain exercice : développé couché haltères, 4 × 12 à 12 kg. Récupération, 1 minute 30.");break;
     case "ears":if(listening)stopEars();else startEars();break;
     case "backup":{try{const blob=new Blob([JSON.stringify({v:1,PROFILE,LAST,DAYS,SESSIONS},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ares-sauvegarde-"+dkey()+".json";document.body.appendChild(a);a.click();a.remove();toast("Sauvegarde créée")}catch(e){toast("Sauvegarde impossible ici")}break}
     case "jump":jump(+el.dataset.i);break;
     case "quitask":askQuit();break;
     case "finish":closeSheet();finish();break;
     case "abandon":quit();break;
-    case "voice":PROFILE.voice=!PROFILE.voice;saveProfile();if(RUN)renderRun();else render();if(PROFILE.voice)say("Voix activée.");break;
+    case "voice":PROFILE.voice=!PROFILE.voice;saveProfile();if(RUN)renderRun();else render();if(PROFILE.voice)say("À votre service"+sC()+".");break;
     case "test":{const k=el.dataset.k;PROFILE[k]=Math.max(0,(PROFILE[k]||0)+(+el.dataset.d));const before=GRADES[gradeIdx()].n;saveProfile();render();break}
     case "prot":{const k=dkey();DAYS[k]=Object.assign(today(),DAYS[k]||{});DAYS[k].prot=Math.max(0,(DAYS[k].prot||0)+(+el.dataset.d));saveDay(k);render();break}
     case "water":{const k=dkey();DAYS[k]=Object.assign(today(),DAYS[k]||{});const n=+el.dataset.n;DAYS[k].water=(DAYS[k].water===n&&n>0)?n-1:n;saveDay(k);render();break}
@@ -896,7 +924,7 @@ document.addEventListener("click",ev=>{
 document.getElementById("sheet").addEventListener("click",ev=>{if(ev.target.id==="sheet")closeSheet()});
 document.addEventListener("submit",ev=>{const f=ev.target;if(f.dataset.form==="weight"){ev.preventDefault();const inp=document.getElementById("wIn");const v=parseFloat(String(inp.value).replace(",","."));if(!(v>30&&v<250)){toast("Entre un poids en kg, par exemple 83,3");return}const k=dkey();DAYS[k]=Object.assign(today(),DAYS[k]||{});DAYS[k].weight=Math.round(v*10)/10;saveDay(k);inp.value="";render();toast("Pesée enregistrée : "+fmtKg(DAYS[k].weight)+" kg")}});
 document.addEventListener("change",ev=>{if(ev.target.id==="restoreIn"){const file=ev.target.files&&ev.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.PROFILE)PROFILE=Object.assign({},DEF_PROFILE,d.PROFILE);LAST=d.LAST||LAST;DAYS=d.DAYS||DAYS;SESSIONS=d.SESSIONS||SESSIONS;cacheAll();render();toast("Données restaurées")}catch(e){toast("Fichier de sauvegarde illisible")}};r.readAsText(file);return}
-const f=ev.target.dataset&&ev.target.dataset.field;if(!f)return;if(f==="name")PROFILE.name=ev.target.value.trim().slice(0,30);if(f==="voiceName"){PROFILE.voiceName=ev.target.value;pickVoice();saveProfile();say("Salut "+(PROFILE.name||"")+". C'est moi, Atlas.");render();return}if(f==="protTarget"){const v=parseInt(ev.target.value,10);if(v>=40&&v<=300)PROFILE.protTarget=v}saveProfile();render()});
+const f=ev.target.dataset&&ev.target.dataset.field;if(!f)return;if(f==="name")PROFILE.name=ev.target.value.trim().slice(0,30);if(f==="voiceName"){PROFILE.voiceName=ev.target.value;pickVoice();saveProfile();say(greet()+". Atlas, à votre service.");render();return}if(f==="protTarget"){const v=parseInt(ev.target.value,10);if(v>=40&&v<=300)PROFILE.protTarget=v}saveProfile();render()});
 
 render();if(RUN)renderRun();
 initDb();
